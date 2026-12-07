@@ -1,13 +1,35 @@
 /* --- 1. GLOBAL SCROLL REVEAL SYSTEM --- */
+:host {
+    /* One value controls the vertical rhythm between every section */
+    --section-space: clamp(88px, 10vw, 140px);
+    /* Gap between blocks inside a section (bio / skills / experience) */
+    --block-space: calc(var(--section-space) * 0.9);
+}
+
 .reveal {
     opacity: 0;
-    transform: translateY(50px);
-    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    will-change: transform, opacity;
+    transform: translateY(32px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.3s ease,
+        background-color 0.3s ease;
+    will-change: opacity, transform;
+}
+
+/* Element parked above the viewport: re-enters downward when scrolling up */
+.reveal.from-above {
+    transform: translateY(-32px);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
 }
 
 .about-me-detailed {
-    padding: 60px 5% 40px;
+    padding: var(--section-space) 5% 0;
     background-color: rgb(248, 249, 250);
     transition: background-color 0.3s ease, color 0.3s ease;
     font-family: 'Inter', sans-serif;
@@ -18,7 +40,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 60px; /* Space between sections */
+    gap: var(--block-space);
 }
 
 /* Titles */
@@ -35,8 +57,19 @@ h1, h2 {
     line-height: 1.7;
     margin-bottom: 15px;
 }
-.bio-section h1{
+/* Every section heading starts at the same edge, on every screen size */
+.bio-section h1,
+.skills-section h2,
+.experience-section h2,
+.projs h1 {
     margin-top: 0;
+}
+/* Trailing margins would add extra, uneven space before the next section */
+.bio-section p:last-child {
+    margin-bottom: 0;
+}
+.skills-marquee:last-child {
+    margin-bottom: 0;
 }
 /* Tech Stack Grid */
 .tech-grid {
@@ -82,6 +115,18 @@ h1, h2 {
  background-color: white;
  transition: background-color 0.3s ease;
 }
+:host-context(body.dark-mode) .skill-icon {
+  background: #f5f5f5;
+  border-color: #e5e5e5;
+}
+.exp-item + .exp-item {
+    margin-top: 48px;
+}
+
+.project-details p {
+    margin: 0;
+}
+
 .exp-logos {
     display: flex;
     flex-direction: column;
@@ -116,11 +161,6 @@ h1, h2 {
     color: whitesmoke;
     transition: color .3s ease;
 }
-/* --- REVEAL TRIGGER --- */
-.about-me-detailed.active .reveal {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-}
 
 /* Responsive */
 /* @media (max-width: 768px) {
@@ -128,24 +168,10 @@ h1, h2 {
     .exp-item { flex-direction: column; gap: 20px; }
 } */
 
-/* Desktop-specific side reveals */
+/* Desktop-specific side reveals (hero image slides in from the right) */
 @media screen and (min-width: 1156px) {
-    .imgcontain.reveal { transform: translateX(60px); opacity: 0; }
-    .learn-more-btn.reveal { transform: translateX(-40px); opacity: 0; }
+    .imgcontain.reveal:not(.is-visible) { transform: translateX(48px); }
 }
-
-/* Active State (Triggers via Angular) */
-.about.active .reveal,
-.projs.active .reveal {
-    opacity: 1 !important;
-    transform: translate(0, 0) !important;
-}
-
-/* Staggered Entrance */
-.active h1.reveal { transition-delay: 0.1s; }
-.active p.reveal { transition-delay: 0.2s; }
-.active .imgcontain.reveal { transition-delay: 0.15s; }
-.active .learn-more-btn.reveal { transition-delay: 0.25s; }
 
 
 /* --- 2. BASE ABOUT SECTION STYLES --- */
@@ -159,12 +185,6 @@ h1, h2 {
     overflow: hidden; 
     box-sizing: border-box;
     position: relative;
-}
-.summary h1, .summary p{
-    transition: background-color 0.3s ease, color 0.3s ease !important;
-}
-:host-context(body.dark-mode) .summary h1, :host-context(body.dark-mode) .summary p{
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 .outerdiv {
     display: flex;
@@ -195,7 +215,7 @@ h1, h2 {
 }
 
 .imgcontain {
-    padding: 50px 70px 50px 0;
+    padding: 50px 70px 0 0;
     z-index: 50;
     overflow: visible;
 }
@@ -232,7 +252,7 @@ h1, h2 {
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr); 
-    gap: 60px;
+    gap: 40px 30px;
     max-width: 1100px;
     margin: 0 auto;
 }
@@ -257,11 +277,22 @@ h1, h2 {
 
 .projs {
     font-family: 'Inter', sans-serif;
-    padding: 50px;
-    padding-bottom: 175px; 
+    padding: var(--section-space) 20px calc(var(--section-space) * 1.5);
+    padding-inline: 50px; /* tablet */
     color: black;
     background-color: rgb(248, 249, 250);
     transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+/* Sample Works side padding: desktop 70px, tablet 50px, mobile 20px */
+@media screen and (min-width: 1156px) {
+    .projs {
+        padding-inline: 70px;
+    }
+}
+@media screen and (max-width: 768px) {
+    .projs {
+        padding-inline: 20px;
+    }
 }
 :host-context(body.dark-mode) .projs{
     background-color: rgb(34, 34, 34); /* You must define the dark color here */
@@ -269,7 +300,7 @@ h1, h2 {
     transition: background-color 0.3s ease, color 0.3s ease !important; 
 }
 .projs h1 {
-    font-size: 50px !important;
+    font-size: 35px !important;
     margin-bottom: 40px;
 }
 
@@ -340,7 +371,7 @@ h1, h2 {
     }
 
     .summary {
-        padding: 40px 20px 20px 20px;
+        padding: 0px 20px 0px 20px;
         align-items: center; 
     }
 
@@ -425,24 +456,20 @@ h1, h2 {
         text-align: center;
     }
 }
-/* --- 5. MOBILE (768px and below) --- */
-@media screen and (max-width: 768px) {
-
-     /* 1. Force all reveal elements to be visible instantly */
+/* --- REDUCED MOTION --- */
+@media (prefers-reduced-motion: reduce) {
     .reveal {
         opacity: 1 !important;
-        transform: translate(0, 0) !important;
-        transition: none !important; /* Disables the sliding movement */
-        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
     }
-
-    /* 2. Reset any delays we added for desktop staggering */
-    .about.active .reveal,
-    .projs.active .reveal,
-    .about-me-detailed.active .reveal {
-        transition-delay: 0s !important;
+    .marquee-track {
+        animation: none;
     }
+}
 
+/* --- 5. MOBILE (768px and below) --- */
+@media screen and (max-width: 768px) {
     .about h1 {
         font-size: 35px;
         margin-top: 10px;
@@ -458,15 +485,15 @@ h1, h2 {
     }
     .imgcontain{
         padding-top: 0;
-        padding-bottom: 15px;
     }
 
     .scroll-down {
         bottom: 20px;
         font-size: 25px;
     }
-      .about-me-detailed {
-        padding: 50px 20px 50px;
+    .about-me-detailed {
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
     .bio-section h1{
@@ -482,7 +509,6 @@ h1, h2 {
         font-size: 25px;
     }
     .experience-section h2{
-        margin-top: 15px;
         font-size: 25px;
     }
     .exp-item h3{
@@ -493,9 +519,6 @@ h1, h2 {
         padding-bottom: 0;
         padding-top: 20px;
     }
-    .about{
-        padding-bottom: 15px;
-    }
 
 
     .about-me-detailed h1 {
@@ -505,9 +528,6 @@ h1, h2 {
         font-size: 35px !important;
         margin-top: 0;
         margin-bottom: 30px;
-    }
-    .projs{
-        padding: 0 20px 125px;
     }
     .projs p{
         font-size: 17px;
@@ -529,6 +549,10 @@ h1, h2 {
         width: 110px !important; /* Slightly smaller for mobile */
         height: 110px !important;
     }
+
+    .imgcontain img {
+        width: 60%; 
+    }
 }
 /* --- 6. UTILITIES --- */
 .scroll-down {
@@ -548,4 +572,238 @@ h1, h2 {
 @keyframes bounce {
     0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
     40% {transform: translateX(-50%) translateY(-10px);}
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 50px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.hero-tag:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .hero-tag {
+    background: #252525;
+    border-color: #444;
+    color: #e5e5e5;
+  }
+
+  .hero-tag:hover {
+    background: #333;
+    border-color: #777;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .hero-tags {
+    justify-content: center;
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .hero-tag {
+    padding: 8px 13px;
+    font-size: 0.8rem;
+  }
+}
+
+
+/* About and skills */
+.skills-section {
+  margin: 0 calc((100% - min(1200px, 100%)) / 2) 0;
+  overflow: hidden;
+}
+
+.skills-section .section-title {
+  margin-bottom: 30px;
+}
+
+.skills-marquee {
+  position: relative;
+  width: 100%;
+  margin: 13px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 42s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 22px;
+  padding: 8px 11px;
+}
+
+/* Icon cards */
+.skill-icon {
+  display: flex;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.035);
+  transition: transform 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.skill-icon img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.skill-icon:hover {
+  z-index: 1;
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px var(--accent-soft);
+  transform: translateY(-5px) scale(1.06);
+}
+
+/* Directions */
+.marquee-reverse .marquee-track {
+  animation-name: marquee-right;
+  animation-duration: 48s;
+}
+
+.marquee-slower .marquee-track {
+  animation-duration: 55s;
+}
+
+.skills-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-25%); }
+  to { transform: translateX(0); }
+}
+
+/* Tablet and mobile */
+@media screen and (max-width: 768px) {
+  .skills-section {
+    margin: 0 -20px 0;
+  }
+
+  .skills-section .section-title {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .skill-icon {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+
+  .skill-icon img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .marquee-group {
+    gap: 14px;
+    padding: 8px 7px;
+  }
+}
+
+.project-details a {
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.project-details a:hover {
+  text-decoration: underline;
+  color: violet;
+}
+/* Dark mode */
+:host-context(body.dark-mode) .project-details a {
+  color: #a9bdff;
+}
+
+:host-context(body.dark-mode) .project-details a:hover {
+  color: lightblue;
+}
+.managed-websites-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.managed-websites-link:hover {
+  color: violet;
+}
+
+/* Dark mode */
+:host-context(body.dark-mode) .managed-websites-link {
+  color: #a9bdff;
+}
+
+:host-context(body.dark-mode) .managed-websites-link:hover {
+  color: lightblue;
 }

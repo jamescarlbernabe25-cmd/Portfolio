@@ -1,6 +1,6 @@
 import { Component, HostListener } from '@angular/core';
 import { faEnvelope, faFilePdf, faChevronUp } from '@fortawesome/free-solid-svg-icons';
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faFigma, faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { CommonModule } from '@angular/common';
 
@@ -20,6 +20,7 @@ export class Footer {
   faChevronUp = faChevronUp;
   faLinkedin = faLinkedin;
   faGithub = faGithub;
+  faFigma = faFigma;
 
   @HostListener('window:scroll', [])
   onWindowScroll() {

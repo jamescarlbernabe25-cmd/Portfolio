@@ -1,14 +1,18 @@
 <app-navbar></app-navbar>
 <!-- intro SECTION -->
-<section #aboutSection class="about" [class.active]="isAboutVisible">
+<section class="about">
   <div class="outerdiv">
     <div class="summary">
       <h1 class="reveal">Hi, I'm James Carl Bernabe.</h1>
-      <p class="reveal">
-        "I have been working as a Web developer for more than two years. <br> 
-        I have experience in various technologies, with a specialty in 
-        design—specifically in Angular."
-      </p>
+      <div class="hero-tags reveal">
+  <span class="hero-tag">Web Development</span>
+  <span class="hero-tag">UI/UX Design</span>
+  <span class="hero-tag">Automation</span>
+</div>
+<p class="reveal">
+  I build and design useful web applications, thoughtful user experiences,
+  and workflow automations that help businesses work smarter.
+</p>
       <!-- <a routerLink="/about" class="learn-more-btn reveal">
         Know more about Me 
         <fa-icon [icon]="faArrowExternal" class="ms-2"></fa-icon>
@@ -16,7 +20,7 @@
     </div>
     
     <div class="imgcontain reveal">
-      <img src="assets/img/portpic.png" alt="Profile">
+      <img src="assets/img/me.png" alt="Profile">
     </div>
   </div>
 
@@ -25,39 +29,60 @@
   </div> -->
 </section>
 <!-- about me SECTION -->
-<section id="about-detailed" #aboutDetailed class="about-me-detailed" [class.active]="isAboutDetailedVisible">
+<section id="about-detailed" class="about-me-detailed">
     <div class="detailed-container">
         
         <!-- 01. About Me Bio -->
         <div class="bio-section reveal">
             <h1>About Me</h1>
             <p>
-                My name is <strong>James Carl Bernabe</strong>. I am a dedicated Full-stack Developer based in the Philippines, driven by a passion for building seamless web experiences. I hold a Bachelor’s degree in Computer Engineering, which provided the technical foundation for my career.
-            </p>
-            <p>
-                For over two years, I have served as an Application System Engineer in my first professional role within the IT outsourcing industry. My role is multifaceted, covering programming, infrastructure, and administrative tasks.
-            </p>
-            <p>
-                My specialized skills in Front-end development were honed through intensive bootcamp training, where I mastered Angular and Power Platforms. I am a diligent worker with a strong sense of perseverance, bringing high efficiency and creativity to every task.
-            </p>
+  I'm based in the Philippines with a Bachelor's
+  degree in Computer Engineering and 3 years of experience in technical roles.
+</p>
+
+<p>
+  I started my career as an Application System Engineer, where I worked on
+  full-stack development, system troubleshooting, and process improvements
+  as part of an Agile team.
+</p>
+
+<p>
+  I also worked as a Web Development &amp; Automation Specialist, handling
+  website development, UI improvements, testing, deployment, and workflow
+  automation. I also have experience with WordPress, SEO, website analytics,
+  and integrations using APIs and webhooks.
+</p>
+
+<p>
+  Aside from development, I also create Standard Operating Procedures (SOPs)
+  to document workflows and help make business processes easier to follow.
+  I continue to learn new tools and improve my skills through hands-on work.
+</p>
         </div>
 
-        <!-- 02. Tech Stack Icons -->
-        <div class="tech-section reveal">
-            <h2>Tech Stack</h2>
-            <div class="tech-grid">
-                <div class="tech-icon js" title="JavaScript"></div>
-                <div class="tech-icon html" title="HTML5"></div>
-                <div class="tech-icon css" title="CSS3"></div>
-                <div class="tech-icon angular" title="Angular"></div>
-                <div class="tech-icon java" title="Java"></div>
-                <div class="tech-icon powerapps" title="PowerApps"></div>
-            </div>
-        </div>
+       <!-- ICON-ONLY SKILLS MARQUEE -->
+<div class="skills-section reveal" aria-label="Experienced Technologies & Tools">
+  <h2 class="section-title">Experienced Tech, Tools &amp; Skills</h2>
+
+  <div
+  class="skills-marquee"
+  *ngFor="let row of skillRows; let rowIndex = index"
+  [class.marquee-reverse]="rowIndex === 1"
+  [class.marquee-slower]="rowIndex === 2">
+
+  <div class="marquee-track">
+    <div class="marquee-group" *ngFor="let copy of [0, 1, 2, 3]">
+      <div class="skill-icon" *ngFor="let skill of row" [title]="skill.name">
+        <img [src]="skill.icon" [alt]="skill.name" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+</div>
 
         <!-- 03. Experience Details -->
         <div class="experience-section reveal">
-            <h2>Experience</h2>
+            <h2>Work Experiences</h2>
             <div class="exp-item">
                 <div class="exp-logos">
                     <img src="assets/logos/fujitsu.png" alt="Fujitsu" class="company-logo">
@@ -72,6 +97,22 @@
                     <p class="exp-role">Application System Engineer</p>
                 </div>
             </div>
+            <div class="exp-item">
+                <div class="exp-logos">
+                    <img src="assets/logos/vcs.png" alt="Vet Claim Solutions" class="company-logo">
+                </div>
+                <div class="exp-details">
+                    <h3>Vet Claim Solutions</h3>
+                    <p class="exp-date">April 2026 - Nov 2026</p>
+                    <p class="exp-role">Web Development & Automation Specialist</p>
+                    <a href="https://jamescarlbernabe25-cmd.github.io/wordpress-portfolio/portfolio.html"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="managed-websites-link">
+  Previously Managed Websites
+</a>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -79,8 +120,8 @@
 
 
 <!-- PROJECTS SECTION -->
-<section id="projs-section" #projs class="projs" [class.active]="isProjsVisible">
-  <h1 class="reveal">Works</h1>
+<section id="projs-section" #projs class="projs">
+  <h1 class="reveal">Sample Works</h1>
 
   <div class="projects-grid">
     <div *ngFor="let project of projects" class="project-card reveal">
@@ -103,8 +144,20 @@
       </div>
 
       <div class="project-details">
-        <p>{{ project.title }}</p>
-      </div>
+  <p>
+    <a
+      *ngIf="project.link; else plainTitle"
+      [href]="project.link"
+      target="_blank"
+      rel="noopener noreferrer">
+      {{ project.title }}
+    </a>
+
+    <ng-template #plainTitle>
+      {{ project.title }}
+    </ng-template>
+  </p>
+</div>
     </div>
   </div>
 </section>

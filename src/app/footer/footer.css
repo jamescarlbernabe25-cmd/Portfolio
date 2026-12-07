@@ -1,6 +1,6 @@
 .portfolio-footer {
   background-color:rgb(248, 249, 250);
-  padding: 4rem 0 1rem;
+  padding: 4rem 20px 1rem;
   padding-top: 30px;
   font-family: sans-serif;
   transition: background-color 0.3s ease;
@@ -105,5 +105,28 @@
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 656px) {
+  .portfolio-footer {
+    padding: 28px 20px 24px;
+  }
+
+  .footer-container {
+    gap: 1.25rem;
+  }
+
+  .footer-socials {
+    gap: 1.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom p {
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    max-width: 100%;
   }
 }
